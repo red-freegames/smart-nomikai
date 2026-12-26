@@ -1238,11 +1238,26 @@ if (GA_ID && /\.github\.io$/.test(location.hostname)) {
 screenTitle();
 </script>
 
-<!-- AdSense Multiplex: ゲームページ下部 -->
-<div style="max-width:960px;margin:48px auto 0;padding:0 12px 48px">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9601375144116186" crossorigin="anonymous"></script>
-<ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-9601375144116186" data-ad-slot="9046688608"></ins>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
+<!-- AdSense Multiplex: タイトル画面下部のみ（タイトル固有マーカーがあるときだけ追加。プレイ中・結果画面では追加しない） -->
+<script>
+(function(){
+  var ad=document.createElement('div');
+  ad.style.cssText='width:100%;max-width:960px;margin:64px auto 0;padding:0 12px 48px;box-sizing:border-box';
+  ad.innerHTML='<ins id="rfgTitleAd" class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-9601375144116186" data-ad-slot="9046688608"></ins>';
+  var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
+  s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9601375144116186';
+  document.head.appendChild(s);
+  var pushed=false;
+  function tryPush(){if(pushed||!ad.isConnected)return;var e=document.getElementById('rfgTitleAd');if(!e||!e.offsetWidth)return;pushed=true;try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(_){}}
+  function place(){
+    var marker=document.querySelector('.title-box');
+    if(marker){var target=document.getElementById('app');if(target&&ad.parentNode!==target)target.appendChild(ad);tryPush();}
+    else if(ad.isConnected)ad.remove();
+  }
+  new MutationObserver(place).observe(document.getElementById('app'),{childList:true,subtree:true});
+  window.addEventListener('resize',tryPush);
+  place();
+})();
+</script>
 </body>
 </html>
