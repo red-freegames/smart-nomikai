@@ -1166,7 +1166,7 @@ function finish(type) {
   const shareText = `${head}\n${how}\n💴 合計会計：${yen(score)}${type === 'complete' ? '（完走で2倍！）' : type === 'crash' ? `（会計${yen(S.bill)}は泡と消えた）` : ''}\n🏅 ランク${rank}「${rankName}」`;
   const share = () => {
     const url = location.href.split('#')[0];
-    const q = new URLSearchParams({ text: shareText, url, hashtags: 'スマート飲み会シミュレーター' });
+    const q = new URLSearchParams({ text: shareText, url, hashtags: 'スマート飲み会シミュレーター,REDFREEGAMES' });
     window.open('https://twitter.com/intent/tweet?' + q.toString(), '_blank', 'noopener');
   };
   const df = faceOf(d);
